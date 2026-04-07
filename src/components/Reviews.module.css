@@ -1,0 +1,235 @@
+.section {
+  padding: 120px 48px;
+  background: var(--warm-gray);
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+.left {
+  flex: 0 0 320px;
+  position: sticky;
+  top: 100px;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  line-height: 1.05;
+  margin-bottom: 36px;
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent);
+}
+
+.ratingBlock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.bigRating {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 500;
+  color: var(--black);
+  line-height: 1;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.starFilled { color: var(--accent); font-size: 0.95rem; }
+.starEmpty { color: var(--light-gray); font-size: 0.95rem; }
+
+.ratingLabel {
+  font-size: 0.75rem;
+  color: var(--mid-gray);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.barChart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barLabel {
+  font-size: 0.7rem;
+  color: var(--mid-gray);
+  font-weight: 300;
+  width: 28px;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+
+.barTrack {
+  flex: 1;
+  height: 4px;
+  background: var(--light-gray);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: growBar 0.8s var(--ease-out) both;
+}
+
+@keyframes growBar {
+  from { width: 0 !important; }
+}
+
+.writeBtn {
+  display: inline-block;
+  padding: 13px 28px;
+  border: 1px solid var(--dark-gray);
+  color: var(--dark-gray);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.writeBtn:hover {
+  background: var(--dark-gray);
+  color: var(--white);
+}
+
+/* Right cards */
+.right {
+  flex: 1;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 28px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.card:hover {
+  border-color: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.activeCard {
+  border-color: var(--accent);
+  box-shadow: 0 8px 30px rgba(200,169,110,0.15);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.reviewerName {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 2px;
+}
+
+.reviewerBadge {
+  font-size: 0.68rem;
+  color: var(--mid-gray);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.cardDate {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--mid-gray);
+  font-weight: 300;
+}
+
+.reviewText {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--dark-gray);
+  line-height: 1.7;
+  margin: 12px 0 16px;
+}
+
+.highlight {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-dark);
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+
+@media (max-width: 900px) {
+  .section { padding: 80px 24px; }
+  .container { flex-direction: column; gap: 48px; }
+  .left { position: static; flex: none; width: 100%; }
+}
